@@ -88,9 +88,9 @@
 				</a>
 			</div>
 
-			<div class="mt-8 grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+			<div class="mt-8 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
 				<!-- Player -->
-				<div bind:this={playerEl} class="scroll-mt-24">
+				<div bind:this={playerEl} class="min-w-0 scroll-mt-24">
 					<div
 						{@attach reveal({ y: 40, scale: 0.96 })}
 						class="relative aspect-video overflow-hidden rounded-3xl border border-line-strong bg-black shadow-2xl ring-1 shadow-black/60 ring-gold-400/20"
@@ -150,7 +150,7 @@
 				</div>
 
 				<!-- Playlist: a column as tall as the player on desktop, a swipeable row on phones -->
-				<div class="relative">
+				<div class="relative min-w-0">
 					<ul
 						{@attach revealChildren({ gap: 0.06 })}
 						class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:absolute lg:inset-0 lg:mx-0 lg:snap-none lg:flex-col lg:overflow-x-visible lg:overflow-y-auto lg:px-0 lg:pr-1 lg:pb-0"
