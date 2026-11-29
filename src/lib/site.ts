@@ -22,12 +22,12 @@ export const site = {
 		youtube: 'https://www.youtube.com/@dollar_mann' as string,
 		tiktok: 'https://www.tiktok.com/@dollar.man.smh' as string
 	},
-	// PLACEHOLDER FIGURES: replace the YouTube, Telegram and student numbers with your real ones
-	// before launch (7+ years is confirmed).
+	// YouTube (6k+), Telegram (50k+) and 7+ years are the real figures.
+	// PLACEHOLDER: the active-student number (5k+) still needs the real figure before launch.
 	// Shown in the stats band under the home showcase; labels are in i18n.ts (home.stats).
 	stats: [
-		{ key: 'youtube', icon: 'youtube', value: '100k+' },
-		{ key: 'telegram', icon: 'telegram', value: '25k+' },
+		{ key: 'youtube', icon: 'youtube', value: '6k+' },
+		{ key: 'telegram', icon: 'telegram', value: '50k+' },
 		{ key: 'students', icon: 'students', value: '5k+' },
 		{ key: 'years', icon: 'award', value: '7+' }
 	] as const,
