@@ -26,9 +26,9 @@
 
 <Seo title={l.seoTitle} description={l.seoDescription} path="/start" />
 
-<!-- Warm brown at the top fading into deep indigo; slides up under the floating header -->
+<!-- Warm brown at the top fading into deep indigo -->
 <div
-	class="hero-glow"
+	class="min-h-dvh"
 	style="background: radial-gradient(70% 45% at 50% 0%, rgb(245 140 20 / 0.16), transparent 70%), linear-gradient(to bottom, #17110c 0%, #120f16 40%, #0f0c1c 100%)"
 >
 	<div class="mx-auto max-w-5xl px-4 pt-8 pb-32 sm:px-6 sm:pt-12">

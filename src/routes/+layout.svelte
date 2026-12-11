@@ -2,9 +2,8 @@
 	import './layout.css';
 	import { onMount } from 'svelte';
 	import { afterNavigate, onNavigate } from '$app/navigation';
-	import { page } from '$app/state';
 	import { captureAttribution } from '#lib/attribution.svelte.js';
-	import { stripLang, t } from '#lib/i18n.js';
+	import { t } from '#lib/i18n.js';
 	import { markNavigated } from '#lib/motion.js';
 	import { progress } from '#lib/progress.svelte.js';
 	import { trackPageView } from '#lib/tracking.js';
@@ -16,8 +15,8 @@
 
 	const lang = $derived(data.lang);
 	const dict = $derived(t(lang));
-	// The /start landing page stays short: it carries its own risk note instead of the full footer
-	const showFooter = $derived(stripLang(page.url.pathname) !== '/start');
+	// The /start landing page stands alone: no site header or footer, it carries its own small footer
+	const isLanding = $derived(data.landing);
 
 	onMount(() => {
 		captureAttribution(new URL(location.href));
@@ -59,11 +58,13 @@
 		class="top-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem]"
 		aria-hidden="true"
 	></div>
-	<SiteHeader {lang} {dict} />
+	{#if !isLanding}
+		<SiteHeader {lang} {dict} />
+	{/if}
 	<main id="main" class="flex-1">
 		{@render children()}
 	</main>
-	{#if showFooter}
+	{#if !isLanding}
 		<SiteFooter {lang} {dict} />
 	{/if}
 </div>

@@ -5,4 +5,8 @@ import type { LayoutLoad } from './$types';
 export const prerender = true;
 
 // Bangla at the root, English under /en: every page reads `data.lang`.
-export const load: LayoutLoad = ({ params }) => ({ lang: langFromParam(params.lang) });
+// `landing` marks the /start page, which stands alone without the site header and footer.
+export const load: LayoutLoad = ({ params, route }) => ({
+	lang: langFromParam(params.lang),
+	landing: route.id === '/[[lang=lang]]/start'
+});
