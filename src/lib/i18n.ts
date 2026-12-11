@@ -39,6 +39,7 @@ export const num = (lang: Lang, n: number, digits = 0) =>
 
 const en = {
 	nav: {
+		start: 'Start free',
 		course: 'Free course',
 		tools: 'Tools',
 		blog: 'Blog',
@@ -55,6 +56,40 @@ const en = {
 		note: 'Free for a limited time. No card needed. Leave any time.'
 	},
 	/** Small words shared by many pages */
+	/** Short marketing landing page (/start): everything on about one screen */
+	landing: {
+		seoTitle: 'Learn to earn online, free: message us on Telegram',
+		seoDescription:
+			'Learn the way to earn online for free: simple step-by-step lessons for beginners and live classes on Telegram. Message us on Telegram to start.',
+		badge: '100% free course for beginners',
+		titleHighlight: 'Learn the way to earn online for free:',
+		titleRest: ' message us on Telegram below',
+		stats: [
+			{ value: '100%', label: 'Free' },
+			{ value: '7+', label: 'Years of experience' },
+			{ value: 'Live', label: 'Classes on Telegram' }
+		],
+		cta: 'Contact us on Telegram',
+		ctaNote: 'No charge · No card needed',
+		whyTitle: 'Why learn with us?',
+		rights: 'All rights reserved.',
+		features: [
+			{
+				icon: 'book',
+				title: 'From zero',
+				text: 'No experience needed. Simple, step-by-step lessons.'
+			},
+			{ icon: 'telegram', title: 'Live classes', text: 'Live classes and Q&A on Telegram.' },
+			{
+				icon: 'shield',
+				title: 'Safe and honest',
+				text: 'We never ask for your password or money.'
+			},
+			{ icon: 'calculator', title: 'Free tools', text: 'Calculators, cheat sheets and checklists.' }
+		],
+		float: 'Message on Telegram',
+		risk: 'We teach skills; we never promise income.'
+	},
 	common: {
 		freeCourse: 'Free course',
 		freeTools: 'Free tools',
@@ -236,6 +271,7 @@ export type Dictionary = typeof en;
 
 const bn: Dictionary = {
 	nav: {
+		start: 'ফ্রিতে শুরু',
 		course: 'ফ্রি কোর্স',
 		tools: 'টুলস',
 		blog: 'ব্লগ',
@@ -250,6 +286,31 @@ const bn: Dictionary = {
 		short: 'ফ্রিতে যোগ দিন',
 		join: 'টেলিগ্রামে ফ্রি কোর্সে যোগ দিন',
 		note: 'সীমিত সময়ের জন্য ফ্রি। কোনো কার্ড লাগবে না, চাইলে যেকোনো সময় বের হয়ে যেতে পারবেন।'
+	},
+	landing: {
+		seoTitle: 'ফ্রিতে অনলাইন আয়ের পথ শিখুন: টেলিগ্রামে মেসেজ করুন',
+		seoDescription:
+			'ফ্রিতে অনলাইন আয়ের পথ শিখুন: নতুনদের জন্য সহজ বাংলায় ধাপে ধাপে লেসন আর টেলিগ্রামে লাইভ ক্লাস। শুরু করতে টেলিগ্রামে মেসেজ করুন।',
+		badge: 'নতুনদের জন্য ১০০% ফ্রি কোর্স',
+		titleHighlight: 'ফ্রিতে অনলাইন আয়ের পথ',
+		titleRest: ' শিখতে নিচে দেওয়া টেলিগ্রামে মেসেজ করুন',
+		stats: [
+			{ value: '১০০%', label: 'ফ্রি' },
+			{ value: '৭+', label: 'বছরের অভিজ্ঞতা' },
+			{ value: 'লাইভ', label: 'টেলিগ্রাম ক্লাস' }
+		],
+		cta: 'টেলিগ্রামে যোগাযোগ করুন',
+		ctaNote: 'কোনো চার্জ নেই • কোনো কার্ড লাগবে না',
+		whyTitle: 'কেন আমাদের সাথে শিখবেন?',
+		rights: 'সর্বস্বত্ব সংরক্ষিত।',
+		features: [
+			{ icon: 'book', title: 'একদম শূন্য থেকে', text: 'আগে কিছু না জানলেও সহজ বাংলায় ধাপে ধাপে।' },
+			{ icon: 'telegram', title: 'লাইভ ক্লাস', text: 'টেলিগ্রামে লাইভ ক্লাস আর প্রশ্নোত্তর।' },
+			{ icon: 'shield', title: 'নিরাপদ ও সৎ', text: 'আমরা কখনো পাসওয়ার্ড বা টাকা চাই না।' },
+			{ icon: 'calculator', title: 'ফ্রি টুলস', text: 'ক্যালকুলেটর, চিটশিট আর চেকলিস্ট।' }
+		],
+		float: 'টেলিগ্রামে মেসেজ করুন',
+		risk: 'আমরা দক্ষতা শেখাই, নিশ্চিত আয়ের প্রতিশ্রুতি দিই না।'
 	},
 	common: {
 		freeCourse: 'ফ্রি কোর্স',

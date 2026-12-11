@@ -16,6 +16,7 @@ export const GET: RequestHandler = async () => {
 
 	const pages: { path: string; lastmod?: string }[] = [
 		{ path: '/' },
+		{ path: '/start' },
 		{ path: '/course' },
 		...modules.map((m) => ({ path: `/course/${m.slug}` })),
 		{ path: '/tools' },

@@ -7,6 +7,7 @@
 	let { lang, dict }: { lang: Lang; dict: Dictionary } = $props();
 
 	const links = $derived([
+		{ path: '/start', label: dict.nav.start },
 		{ path: '/course', label: dict.nav.course },
 		{ path: '/tools', label: dict.nav.tools },
 		{ path: '/blog', label: dict.nav.blog },

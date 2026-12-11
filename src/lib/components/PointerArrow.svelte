@@ -1,16 +1,29 @@
 <!--
 	Points down at the Telegram button: a glowing capsule with three chevrons that light up in turn,
 	and a soft ring pulsing out behind it. With reduced motion it is a still, fully lit arrow.
+	tone="sunrise" swaps Telegram blue for the site's gold and orange, with colours that keep flowing.
 -->
-<div class="pointer" aria-hidden="true">
+<script lang="ts">
+	let { tone = 'telegram' }: { tone?: 'telegram' | 'sunrise' } = $props();
+	// Each tone has its own gradient id, so both arrows can share a page
+	const strokeId = $derived(`pointer-stroke-${tone}`);
+</script>
+
+<div class="pointer" class:sunrise={tone === 'sunrise'} aria-hidden="true">
 	<span class="ring"></span>
 	<span class="ring-late ring"></span>
 	<span class="capsule">
-		<svg viewBox="0 0 24 40" fill="none" class="chevrons">
+		<svg viewBox="0 0 24 40" fill="none" class="chevrons" style:--stroke="url(#{strokeId})">
 			<defs>
-				<linearGradient id="pointer-stroke" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0%" style:stop-color="var(--color-telegram-light)" />
-					<stop offset="100%" stop-color="#ffffff" />
+				<linearGradient id={strokeId} x1="0" y1="0" x2="0" y2="1">
+					<stop
+						offset="0%"
+						style:stop-color={tone === 'sunrise' ? '#ffffff' : 'var(--color-telegram-light)'}
+					/>
+					<stop
+						offset="100%"
+						style:stop-color={tone === 'sunrise' ? 'var(--color-gold-200)' : '#ffffff'}
+					/>
 				</linearGradient>
 			</defs>
 			<path d="M5 6l7 7 7-7" />
@@ -60,7 +73,7 @@
 		filter: drop-shadow(0 0 6px rgb(92 203 255 / 0.9));
 	}
 	.chevrons path {
-		stroke: url(#pointer-stroke);
+		stroke: var(--stroke);
 		stroke-width: 3;
 		stroke-linecap: round;
 		stroke-linejoin: round;
@@ -83,6 +96,73 @@
 	}
 	.ring-late {
 		animation-delay: 1s;
+	}
+
+	/* Sunrise: gold and orange that flow through the capsule, glow and rings */
+	.sunrise .capsule {
+		background:
+			linear-gradient(
+					180deg,
+					var(--color-gold-300),
+					var(--color-gold-600),
+					#ff5a1f,
+					var(--color-gold-400),
+					var(--color-gold-300)
+				)
+				padding-box,
+			linear-gradient(180deg, #fff3c4, var(--color-gold-500), #fff3c4) border-box;
+		background-size:
+			100% 300%,
+			100% 100%;
+		animation:
+			sunrise-flow 3s linear infinite,
+			sunrise-glow 3s ease-in-out infinite;
+	}
+	.sunrise .chevrons {
+		filter: drop-shadow(0 0 4px rgb(120 40 0 / 0.7));
+	}
+	.sunrise .ring {
+		animation:
+			ripple 2s ease-out infinite,
+			sunrise-ring 3s linear infinite;
+	}
+	.sunrise .ring-late {
+		animation-delay: 1s, 0s;
+	}
+
+	@keyframes sunrise-flow {
+		from {
+			background-position:
+				0 0,
+				0 0;
+		}
+		to {
+			background-position:
+				0 150%,
+				0 0;
+		}
+	}
+	@keyframes sunrise-glow {
+		0%,
+		100% {
+			box-shadow:
+				0 0 18px rgb(255 191 26 / 0.7),
+				0 0 46px rgb(255 191 26 / 0.35);
+		}
+		50% {
+			box-shadow:
+				0 0 22px rgb(255 90 31 / 0.75),
+				0 0 52px rgb(234 122 12 / 0.45);
+		}
+	}
+	@keyframes sunrise-ring {
+		0%,
+		100% {
+			border-color: rgb(255 191 26 / 0.7);
+		}
+		50% {
+			border-color: rgb(255 90 31 / 0.7);
+		}
 	}
 
 	@keyframes cascade {
