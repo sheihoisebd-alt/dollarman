@@ -71,6 +71,10 @@ const en = {
 		],
 		cta: 'Contact us on Telegram',
 		ctaNote: 'No charge · No card needed',
+		videoTitle: 'How to join our Telegram',
+		videoText: 'Just 3 easy steps. Watch the short video below.',
+		videoPlay: 'Play the Telegram join guide video',
+		videoLength: '46 sec',
 		whyTitle: 'Why learn with us?',
 		rights: 'All rights reserved.',
 		features: [
@@ -301,6 +305,10 @@ const bn: Dictionary = {
 		],
 		cta: 'টেলিগ্রামে যোগাযোগ করুন',
 		ctaNote: 'কোনো চার্জ নেই • কোনো কার্ড লাগবে না',
+		videoTitle: 'টেলিগ্রামে কীভাবে জয়েন করবেন?',
+		videoText: 'মাত্র ৩টি সহজ ধাপ। নিচের ছোট ভিডিওটি দেখুন।',
+		videoPlay: 'টেলিগ্রাম জয়েন গাইড ভিডিওটি চালু করুন',
+		videoLength: '৪৬ সেকেন্ড',
 		whyTitle: 'কেন আমাদের সাথে শিখবেন?',
 		rights: 'সর্বস্বত্ব সংরক্ষিত।',
 		features: [

@@ -1,6 +1,6 @@
 <!--
 	/start: a short landing page for ads and social posts. One centred column: badge, headline,
-	three quick facts, the Telegram button, four reasons, a highlight box and a small footer.
+	three quick facts, the Telegram button, a "how to join" video, four reasons and a small footer.
 	A floating Telegram button in the headline's orange-gold stays at the bottom of the screen.
 -->
 <script lang="ts">
@@ -22,6 +22,8 @@
 
 	type IconName = 'book' | 'telegram' | 'shield' | 'calculator';
 	const year = new Date().getFullYear();
+	// The guide video only loads once the visitor taps play.
+	let playing = $state(false);
 </script>
 
 <Seo title={l.seoTitle} description={l.seoDescription} path="/start" />
@@ -74,6 +76,67 @@
 				<Icon name="shield" class="size-4 text-gold-400" />{l.ctaNote}
 			</p>
 		</div>
+
+		<!-- How to join: a short guide video. Only the poster loads until the visitor taps play. -->
+		<section {@attach reveal({ y: 24 })} class="mt-12 sm:mt-14">
+			<h2 class="text-center text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+				<span class="text-gold">{l.videoTitle}</span>
+			</h2>
+			<p
+				class="mt-2 flex items-center justify-center gap-1.5 text-center text-sm text-muted sm:text-base"
+			>
+				<Icon name="play" class="size-4 text-gold-400" />{l.videoText}
+			</p>
+			<div
+				class="relative mx-auto mt-5 max-w-3xl overflow-hidden rounded-2xl border border-gold-400/25 bg-black shadow-[0_0_60px_-15px_rgb(245_140_20/0.45)]"
+			>
+				<div class="aspect-video">
+					{#if playing}
+						<!-- svelte-ignore a11y_media_has_caption -->
+						<video
+							src="/videos/telegram-join.mp4"
+							poster="/videos/telegram-join-poster.jpg"
+							class="size-full"
+							controls
+							autoplay
+							playsinline
+						></video>
+					{:else}
+						<button
+							type="button"
+							onclick={() => (playing = true)}
+							aria-label={l.videoPlay}
+							class="group relative block size-full cursor-pointer"
+						>
+							<img
+								src="/videos/telegram-join-poster.jpg"
+								alt=""
+								width="1280"
+								height="720"
+								loading="lazy"
+								class="size-full object-cover transition duration-500 group-hover:scale-[1.02]"
+							/>
+							<span class="absolute inset-0 bg-black/25 transition group-hover:bg-black/10"></span>
+							<span class="absolute inset-0 flex items-center justify-center">
+								<span class="relative flex size-16 items-center justify-center sm:size-20">
+									<span class="absolute inset-0 animate-ping rounded-full bg-gold-400/40"></span>
+									<span
+										class="btn-sunrise relative flex size-full items-center justify-center rounded-full shadow-lg transition group-hover:scale-110"
+									>
+										<Icon name="play" class="ml-1 size-7 sm:size-9" />
+									</span>
+								</span>
+							</span>
+							<span
+								class="absolute top-3 right-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white"
+							>
+								{l.videoLength}
+							</span>
+						</button>
+					{/if}
+				</div>
+			</div>
+		</section>
 
 		<!-- Why us -->
 		<h2
